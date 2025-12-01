@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual - Usuários</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🛍️ Loja Virtual</h1>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="users.html" class="active">Usuários</a></li>
+                    <li><a href="../products/products.html">Produtos</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="page-header">
+                <h2>Gerenciamento de Usuários</h2>
+                <p>Adicione, visualize e gerencie os usuários cadastrados</p>
+            </section>
+
+            <section class="form-section">
+                <h3>Adicionar Novo Usuário</h3>
+                <form id="userForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Nome *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Sobrenome *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Idade *</label>
+                            <input type="number" id="age" name="age" required min="1" max="119">
+                            <span class="error-message" id="ageError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">URL da Foto (opcional)</label>
+                        <input type="url" id="image" name="image">
+                        <span class="error-message" id="imageError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Adicionar Usuário</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <div class="section-header">
+                    <h3>Lista de Usuários</h3>
+                    <button id="loadUsersBtn" class="btn btn-secondary">Carregar da API</button>
+                </div>
+                <div id="usersList" class="items-grid">
+                    <p class="loading-message">Carregue os usuários da API ou adicione manualmente</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Loja Virtual. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="users.js"></script>
+</body>
+</html>

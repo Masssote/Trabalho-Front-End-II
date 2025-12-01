@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual - Produtos</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🛍️ Loja Virtual</h1>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../users/users.html">Usuários</a></li>
+                    <li><a href="products.html" class="active">Produtos</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="page-header">
+                <h2>Gerenciamento de Produtos</h2>
+                <p>Adicione, visualize e gerencie os produtos do catálogo</p>
+            </section>
+
+            <section class="form-section">
+                <h3>Adicionar Novo Produto</h3>
+                <form id="productForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Título *</label>
+                            <input type="text" id="title" name="title" required>
+                            <span class="error-message" id="titleError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Preço *</label>
+                            <input type="number" id="price" name="price" required min="0.01" step="0.01">
+                            <span class="error-message" id="priceError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descrição *</label>
+                        <textarea id="description" name="description" rows="3" required></textarea>
+                        <span class="error-message" id="descriptionError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="brand">Marca *</label>
+                            <input type="text" id="brand" name="brand" required>
+                            <span class="error-message" id="brandError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Categoria *</label>
+                            <input type="text" id="category" name="category" required>
+                            <span class="error-message" id="categoryError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thumbnail">URL da Foto (opcional)</label>
+                        <input type="url" id="thumbnail" name="thumbnail">
+                        <span class="error-message" id="thumbnailError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <div class="section-header">
+                    <h3>Lista de Produtos</h3>
+                    <button id="loadProductsBtn" class="btn btn-secondary">Carregar da API</button>
+                </div>
+                <div id="productsList" class="items-grid">
+                    <p class="loading-message">Carregue os produtos da API ou adicione manualmente</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Loja Virtual. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+</body>
+</html>
